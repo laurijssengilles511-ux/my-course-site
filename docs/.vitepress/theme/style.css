@@ -1,0 +1,279 @@
+/* ============================================================
+   浙江大学心理与行为科学系 — VitePress 自定义主题
+   主色调：浙大蓝 #003B8E
+   ============================================================ */
+
+/* ── 1. 浅色模式 CSS 变量覆盖 ───────────────────────────────── */
+:root {
+  /* 主色调：浙大蓝 */
+  --vp-c-brand-1: #003B8E;
+  --vp-c-brand-2: #0050BF;
+  --vp-c-brand-3: #1A6FD4;
+  --vp-c-brand-soft: rgba(0, 59, 142, 0.12);
+
+  /* 按钮 */
+  --vp-button-brand-bg: #003B8E;
+  --vp-button-brand-hover-bg: #0050BF;
+  --vp-button-brand-active-bg: #002D6E;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+
+  /* 中文字体栈 */
+  --vp-font-family-base:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+
+  --vp-font-family-mono:
+    'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  /* 首页 Hero 标题渐变 */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(
+    135deg,
+    #003B8E 0%,
+    #1A6FD4 50%,
+    #00A8CC 100%
+  );
+
+  /* Hero 图片光晕 */
+  --vp-home-hero-image-background-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 59, 142, 0.15) 0%,
+    rgba(26, 111, 212, 0.08) 60%,
+    transparent 100%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+/* ── 2. 深色模式 CSS 变量覆盖 ───────────────────────────────── */
+.dark {
+  --vp-c-brand-1: #4A90D9;
+  --vp-c-brand-2: #6AAEE8;
+  --vp-c-brand-3: #85C1F5;
+  --vp-c-brand-soft: rgba(74, 144, 217, 0.16);
+
+  --vp-button-brand-bg: #1A6FD4;
+  --vp-button-brand-hover-bg: #4A90D9;
+  --vp-button-brand-active-bg: #0050BF;
+
+  --vp-c-bg: #0F1923;
+  --vp-c-bg-soft: #17243A;
+  --vp-c-bg-mute: #1C2D45;
+}
+
+/* ── 3. 导航栏 ───────────────────────────────────────────────── */
+.VPNav {
+  border-bottom: 2px solid transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s;
+}
+
+.VPNav:hover {
+  border-bottom-color: var(--vp-c-brand-1);
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuLink:hover {
+  color: var(--vp-c-brand-1) !important;
+}
+
+/* ── 4. 侧边栏 ───────────────────────────────────────────────── */
+
+/* 分组标题左色条 */
+.VPSidebarItem.level-0 > .item > .text {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--vp-c-brand-1);
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--vp-c-brand-1);
+}
+
+/* 当前激活项 */
+.VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
+}
+
+/* 链接 hover */
+.VPSidebarItem .link:hover .text {
+  color: var(--vp-c-brand-2);
+}
+
+/* ── 5. 首页 Hero ────────────────────────────────────────────── */
+.VPHero .name {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.VPHero .text {
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--vp-c-text-2);
+  margin-top: 0.5rem;
+}
+
+.VPHero .tagline {
+  font-size: 1rem;
+  opacity: 0.75;
+  margin-top: 0.75rem;
+}
+
+/* Feature 卡片悬停 */
+.VPFeature {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 12px !important;
+}
+
+.VPFeature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 59, 142, 0.12);
+}
+
+.VPFeature .title {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+
+/* ── 6. 文档内容区域 ─────────────────────────────────────────── */
+.VPDoc .content-container {
+  max-width: 860px;
+}
+
+/* h1：下边框 */
+.vp-doc h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--vp-c-brand-1);
+  margin-bottom: 1.5rem;
+}
+
+/* h2：左色条 */
+.vp-doc h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--vp-c-brand-1);
+  border-bottom: none;
+  margin-top: 2.5rem;
+}
+
+/* h3 */
+.vp-doc h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-2);
+}
+
+/* 链接 */
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.vp-doc a:hover {
+  border-bottom-color: var(--vp-c-brand-1);
+}
+
+/* ── 7. 表格样式 ─────────────────────────────────────────────── */
+.vp-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc table thead tr {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.vp-doc table thead th {
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  text-align: left;
+  border: none;
+}
+
+.vp-doc table tbody tr {
+  border-bottom: 1px solid var(--vp-c-divider);
+  transition: background 0.15s;
+}
+
+.vp-doc table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.vp-doc table tbody tr:hover {
+  background: var(--vp-c-brand-soft);
+}
+
+.vp-doc table tbody td {
+  padding: 0.65rem 1rem;
+  border: none;
+}
+
+/* ── 8. 自定义容器 (tip/warning/danger) ──────────────────────── */
+.vp-doc .custom-block.tip {
+  border-left-color: var(--vp-c-brand-1);
+  background: rgba(0, 59, 142, 0.06);
+}
+
+.vp-doc .custom-block.tip .custom-block-title {
+  color: var(--vp-c-brand-1);
+}
+
+/* ── 9. 徽章 Badge ───────────────────────────────────────────── */
+.VPBadge.tip {
+  background: rgba(0, 59, 142, 0.12);
+  color: var(--vp-c-brand-1);
+  border: 1px solid rgba(0, 59, 142, 0.3);
+}
+
+/* ── 10. 搜索框 ──────────────────────────────────────────────── */
+.VPNavBarSearch .DocSearch-Button {
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  transition: border-color 0.2s;
+}
+
+.VPNavBarSearch .DocSearch-Button:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* ── 11. 页脚 ────────────────────────────────────────────────── */
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--vp-c-text-2);
+}
+
+/* ── 12. 响应式 ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .vp-doc h1 { font-size: 1.5rem; }
+  .vp-doc h2 { font-size: 1.2rem; }
+  .vp-doc table { font-size: 0.82rem; }
+  .vp-doc table thead th,
+  .vp-doc table tbody td { padding: 0.5rem 0.6rem; }
+}
+
+/* ── 13. 打印样式 ────────────────────────────────────────────── */
+@media print {
+  .VPNav, .VPSidebar, .VPFooter, .VPDocAsideOutline {
+    display: none !important;
+  }
+  .vp-doc { max-width: 100%; padding: 0; }
+  .vp-doc a { color: #003B8E; text-decoration: underline; }
+}
